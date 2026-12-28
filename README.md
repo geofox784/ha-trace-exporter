@@ -21,16 +21,15 @@ Copy `custom_components/trace_exporter` into the `custom_components` folder in y
 
 ### Then, for either method
 
-1. Restart Home Assistant.
-2. Add this line to `configuration.yaml`:
+1. Add this line to `configuration.yaml`:
 
    ```yaml
    trace_exporter:
    ```
 
-3. Restart Home Assistant again.
+2. Restart Home Assistant. A quick reload is not enough.
 
-If you add the line before the first restart, **Check configuration** warns that the integration was not found. That is expected, and one full restart is then enough.
+If you run **Check configuration** before restarting, it may warn that the integration was not found. That is expected, and the restart clears it.
 
 ## Use
 
