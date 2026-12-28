@@ -1,6 +1,7 @@
 {
   "domain": "trace_exporter",
   "name": "HA Trace Exporter",
+  "categories": ["computers_network"],
   "codeowners": ["@geofox784"],
   "config_flow": true,
   "dependencies": ["automation", "trace"],
