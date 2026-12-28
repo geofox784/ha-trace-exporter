@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+# Never commit exports or Home Assistant config: they can contain secrets
+trace_exports/
+ha_traces*.json
+secrets.yaml
+.storage/

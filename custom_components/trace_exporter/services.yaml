@@ -1,0 +1,12 @@
+export:
+  name: Export automation traces
+  description: Export the full details of all currently retained automation traces, or only selected automations, to one JSON file. A new export replaces the previous file.
+  fields:
+    automation_ids:
+      name: Automations
+      description: Leave empty to export all automations with retained traces.
+      required: false
+      selector:
+        entity:
+          domain: automation
+          multiple: true

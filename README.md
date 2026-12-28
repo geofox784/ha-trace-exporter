@@ -1,2 +1,80 @@
-# ha-trace-exporter
-Bulk export Home Assistant automation traces to one JSON file for debugging or AI analysis. Includes recent traces still in memory, with no need to download them one by one.
+# HA Trace Exporter
+
+Bulk export Home Assistant automation traces to one JSON file, for debugging or AI analysis.
+
+Home Assistant keeps recent traces in memory and only saves them to disk at a clean shutdown or restart. Its interface lets you download them one at a time. This integration adds one action that exports every automation trace Home Assistant currently holds, including those not yet saved to disk, with no restart needed.
+
+> [!WARNING]
+> **Exports can contain secrets in plain text.** This includes `secrets.yaml` values your automations use, as well as webhook IDs, locations and presence. Check the file before you share it or give it to an AI, and don't attach it to a GitHub issue.
+
+## Install
+
+### Marketplace or HACS
+
+[![Open this repository in the Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=geofox784&repository=ha-trace-exporter&category=integration)
+
+Use the button, or add `https://github.com/geofox784/ha-trace-exporter` as a custom repository of type **Integration**, then download it.
+
+### Manual
+
+Copy `custom_components/trace_exporter` into the `custom_components` folder in your Home Assistant configuration directory.
+
+### Then, for either method
+
+1. Restart Home Assistant.
+2. Add this line to `configuration.yaml`:
+
+   ```yaml
+   trace_exporter:
+   ```
+
+3. Restart Home Assistant again.
+
+If you add the line before the first restart, **Check configuration** warns that the integration was not found. That is expected, and one full restart is then enough.
+
+## Use
+
+As an administrator, go to **Developer Tools > Actions** and run **Export automation traces**. Leave **Automations** empty to export everything, or pick specific ones:
+
+```yaml
+action: trace_exporter.export
+data:
+  automation_ids:
+    - automation.porch_light
+```
+
+The file is saved to `/config/trace_exports/ha_traces.json`. **Each export replaces the last**, so download or rename a file you want to keep. The action returns a summary:
+
+```yaml
+success: true
+file: /config/trace_exports/ha_traces.json
+automation_count: 12
+trace_count: 47
+skipped_trace_count: 0
+```
+
+## Good to know
+
+- Home Assistant keeps 5 traces per automation by default, and older ones can't be recovered. To keep more, add this to an automation:
+
+  ```yaml
+  trace:
+    stored_traces: 20
+  ```
+
+- Automations without an `id:` have no stored traces. Those made in the UI always have one.
+- Script traces are not included.
+- NaN and infinite numbers are exported as `null`, so the file is always valid JSON.
+- Exporting only reads traces. It doesn't clear or change them.
+- The file is readable only by the account Home Assistant runs as, but it may be included in your backups.
+- It uses Home Assistant's internal trace code, which can change between releases. Tested on 2026.10.4 and 2026.12.2.
+
+## Uninstall
+
+Remove the `trace_exporter:` line, remove the integration, restart, and delete the `trace_exports` folder.
+
+## About
+
+This integration was written with the help of AI tools (ChatGPT and Claude). Bug reports are welcome in [Issues](https://github.com/geofox784/ha-trace-exporter/issues), but please don't attach your exports.
+
+[MIT License](LICENSE)
