@@ -21,15 +21,21 @@ Copy `custom_components/trace_exporter` into the `custom_components` folder in y
 
 ### Then, for either method
 
-1. Add this line to `configuration.yaml`:
+1. Restart Home Assistant. A quick reload is not enough.
+2. Go to **Settings > Devices & services > Add integration**, search for **HA Trace Exporter** and submit.
 
-   ```yaml
-   trace_exporter:
-   ```
+<details>
+<summary>Using YAML instead</summary>
 
-2. Restart Home Assistant. A quick reload is not enough.
+You can add this line to `configuration.yaml` and restart, instead of step 2:
+
+```yaml
+trace_exporter:
+```
 
 If you run **Check configuration** before restarting, it may warn that the integration was not found. That is expected, and the restart clears it.
+
+</details>
 
 ## Use
 
@@ -76,7 +82,10 @@ skipped_trace_count: 0
 
 ## Uninstall
 
-Remove the `trace_exporter:` line, remove the integration, restart, and delete the `trace_exports` folder.
+1. Delete **HA Trace Exporter** under **Settings > Devices & services**. If you used YAML, remove the `trace_exporter:` line instead.
+2. Remove the download in the Marketplace or HACS, or delete `custom_components/trace_exporter` if you installed it manually.
+3. Restart Home Assistant.
+4. Delete the `trace_exports` folder if you no longer need your last export.
 
 ## About
 

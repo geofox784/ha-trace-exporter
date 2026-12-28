@@ -2,11 +2,12 @@
   "domain": "trace_exporter",
   "name": "HA Trace Exporter",
   "codeowners": ["@geofox784"],
-  "config_flow": false,
+  "config_flow": true,
   "dependencies": ["automation", "trace"],
   "documentation": "https://github.com/geofox784/ha-trace-exporter",
   "integration_type": "service",
   "iot_class": "calculated",
   "issue_tracker": "https://github.com/geofox784/ha-trace-exporter/issues",
-  "version": "1.1.1"
+  "single_config_entry": true,
+  "version": "1.2.0"
 }

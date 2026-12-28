@@ -9,8 +9,9 @@ from typing import Any
 
 import voluptuous as vol
 
+from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import __version__ as HA_VERSION
-from homeassistant.core import HomeAssistant, ServiceCall, SupportsResponse
+from homeassistant.core import HomeAssistant, ServiceCall, SupportsResponse, callback
 from homeassistant.exceptions import ServiceValidationError
 from homeassistant.helpers import config_validation as cv, entity_registry as er, selector
 from homeassistant.helpers.json import ExtendedJSONEncoder
@@ -52,7 +53,30 @@ def _write_export(path: Path, payload: dict[str, Any]) -> None:
 
 
 async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
-    """Set up the trace exporter service."""
+    """Set up from configuration.yaml, if the line is there."""
+    hass.data[DOMAIN] = DOMAIN in config
+    if hass.data[DOMAIN]:
+        _async_register_export(hass)
+    return True
+
+
+async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
+    """Set up from the UI."""
+    if not hass.services.has_service(DOMAIN, SERVICE_EXPORT):
+        _async_register_export(hass)
+    return True
+
+
+async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
+    """Remove the action, unless configuration.yaml also asks for it."""
+    if not hass.data[DOMAIN]:
+        hass.services.async_remove(DOMAIN, SERVICE_EXPORT)
+    return True
+
+
+@callback
+def _async_register_export(hass: HomeAssistant) -> None:
+    """Register the export action."""
 
     async def async_export(call: ServiceCall) -> dict[str, Any]:
         """Export all retained automation traces or a selected subset."""
@@ -170,4 +194,3 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
         schema=SERVICE_SCHEMA,
         supports_response=SupportsResponse.OPTIONAL,
     )
-    return True

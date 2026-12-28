@@ -1,0 +1,10 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "HA Trace Exporter",
+        "description": "Adds the **Export automation traces** action. There is nothing to configure.\n\nExports can contain secrets in plain text, so check them before sharing."
+      }
+    }
+  }
+}
