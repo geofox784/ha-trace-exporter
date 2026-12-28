@@ -33,7 +33,9 @@ If you run **Check configuration** before restarting, it may warn that the integ
 
 ## Use
 
-As an administrator, go to **Developer Tools > Actions** and run **Export automation traces**. Leave **Automations** empty to export everything, or pick specific ones:
+[![Open the export action in your Home Assistant](https://my.home-assistant.io/badges/developer_call_service.svg)](https://my.home-assistant.io/redirect/developer_call_service/?service=trace_exporter.export)
+
+Use the button, or as an administrator go to [**Settings > Tools > Actions**](https://my.home-assistant.io/redirect/developer_call_service/?service=trace_exporter.export) and run **Export automation traces**. (Older versions call this **Developer Tools**.) Leave **Automations** empty to export everything, or pick specific ones:
 
 ```yaml
 action: trace_exporter.export
