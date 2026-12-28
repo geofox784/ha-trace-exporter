@@ -35,7 +35,11 @@ If you run **Check configuration** before restarting, it may warn that the integ
 
 [![Open the export action in your Home Assistant](https://my.home-assistant.io/badges/developer_call_service.svg)](https://my.home-assistant.io/redirect/developer_call_service/?service=trace_exporter.export)
 
-Use the button, or as an administrator go to [**Settings > Tools > Actions**](https://my.home-assistant.io/redirect/developer_call_service/?service=trace_exporter.export) and run **Export automation traces**. (Older versions call this **Developer Tools**.) Leave **Automations** empty to export everything, or pick specific ones:
+Use the button, or as an administrator go to [**Settings > Tools > Actions**](https://my.home-assistant.io/redirect/developer_call_service/?service=trace_exporter.export) and run **Export automation traces**. (Older versions call this **Developer Tools**.) Leave **Automations** empty to export everything, or pick specific ones.
+
+![The Export automation traces action in Home Assistant, with an optional Automations picker](images/export-action.png)
+
+The same action in YAML:
 
 ```yaml
 action: trace_exporter.export
