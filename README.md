@@ -37,7 +37,7 @@ If you run **Check configuration** before restarting, it may warn that the integ
 
 Use the button, or as an administrator go to [**Settings > Tools > Actions**](https://my.home-assistant.io/redirect/developer_call_service/?service=trace_exporter.export) and run **Export automation traces**. (Older versions call this **Developer Tools**.) Leave **Automations** empty to export everything, or pick specific ones.
 
-![The Export automation traces action in Home Assistant, with an optional Automations picker](images/export-action.png)
+![The Export automation traces action in Home Assistant, with the Automations picker open and listing automations](images/export-action.png)
 
 The same action in YAML:
 
