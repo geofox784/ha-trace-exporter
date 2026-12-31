@@ -66,19 +66,21 @@ skipped_trace_count: 0
 
 ## Good to know
 
-- Home Assistant keeps 5 traces per automation by default, and older ones can't be recovered. To keep more, add this to an automation:
+- Home Assistant only keeps recent traces, and older ones can't be recovered. From 2027.1, it keeps 5 per automation for each outcome by default, such as finished, error or conditions not met. Earlier versions keep the last 5 runs, whatever the outcome. To keep more, add this to an automation:
 
   ```yaml
   trace:
     stored_traces: 20
   ```
 
+  From 2027.1, this limit also applies to each outcome, so a high number can make exports much larger.
+
 - Automations without an `id:` have no stored traces. Those made in the UI always have one.
 - Script traces are not included.
 - NaN and infinite numbers are exported as `null`, so the file is always valid JSON.
 - Exporting only reads traces. It doesn't clear or change them.
 - The file is readable only by the account Home Assistant runs as, but it may be included in your backups.
-- It uses Home Assistant's internal trace code, which can change between releases. Tested on 2026.10.4 and 2026.12.2.
+- It uses Home Assistant's internal trace code, which can change between releases. Tested on 2026.10.4, 2026.12.2 and 2027.1.0b0.
 
 ## Uninstall
 
